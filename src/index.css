@@ -14,8 +14,8 @@
 
   /* Neutral paper & ink tones */
   --color-paper: #ffffff;
-  --color-paper-soft: #f8fafc;
-  --color-paper-muted: #f1f5f9;
+  --color-paper-soft: #f7f9fc;
+  --color-paper-muted: #edf2f7;
   --color-ink: #0a192f;
   --color-ink-muted: #475569;
   --color-border-subtle: #e2e8f0;
@@ -25,6 +25,7 @@
   --color-teal-600: #0d9488;
   --color-teal-500: #14b8a6;
   --color-teal-400: #2dd4bf;
+  --color-teal-300: #5eead4;
   --color-teal-50: #f0fdfa;
 
   /* Editorial font pairing */
@@ -34,17 +35,27 @@
 
   /* Subtle motion curves */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-fade-up: fade-up 0.7s var(--ease-editorial) both;
+  --animate-fade-up: fade-up 0.75s var(--ease-editorial) both;
+  --animate-fade-in: fade-in 0.9s var(--ease-editorial) both;
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -53,26 +64,47 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
   }
 
   body {
     font-family: var(--font-sans);
     background-color: var(--color-paper);
     color: var(--color-ink);
-    line-height: 1.6;
+    line-height: 1.65;
+    overflow-x: clip;
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   ::selection {
     background-color: var(--color-teal-500);
     color: var(--color-navy-950);
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal-600);
+    outline-offset: 3px;
+  }
+}
+
+/* Reusable scroll-reveal transition (paired with src/components/ui/Reveal.tsx) */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.48s var(--ease-editorial),
+    transform 0.48s var(--ease-editorial);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -80,7 +112,15 @@
     scroll-behavior: auto;
   }
 
-  .animate-fade-up {
+  .animate-fade-up,
+  .animate-fade-in {
     animation: none;
+  }
+
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
